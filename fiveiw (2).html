@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8798ad">
+<title>fiveiw</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--blue:#829bb8;--blue2:#c5d2df;--grey:#d9dadd;--ink:#39485a;--brown:#96765f;--pink:#e7a9ba;--cream:#f7f3ed;--white:#fff;--shadow:#66778a}
+*{box-sizing:border-box}body{margin:0;background:var(--blue2);color:var(--ink);font-family:Nunito, sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:2px solid var(--ink);background:var(--cream);color:var(--ink);border-radius:12px;padding:12px 18px;font-weight:900;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}button:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}button:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}button:disabled{opacity:.35;cursor:not-allowed;filter:grayscale(.5)}
+.screen{display:none;min-height:100vh;padding:26px 16px 40px}.screen.active{display:flex;align-items:center;justify-content:center}
+.panel{width:min(920px,100%);background:var(--cream);border:3px solid var(--ink);border-radius:22px;padding:clamp(20px,4vw,38px);box-shadow:8px 8px 0 #71849a;position:relative}
+.pixel{font-family:'Press Start 2P',monospace;letter-spacing:-1px}.tiny{font-size:10px;line-height:1.8}.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--brown);font-weight:900}
+h1{font-size:clamp(30px,7vw,58px);margin:12px 0;color:var(--ink)}h2{font-size:clamp(20px,4vw,30px);margin:0 0 12px}p{line-height:1.65}.center{text-align:center}.muted{color:#778391}
+#page1{background:linear-gradient(145deg,#a9bbce,#d9dadd 65%,#e7c2ca)}.login-box{max-width:440px;text-align:center}.lock-symbol{font-size:44px;color:var(--brown);margin:10px}.password{width:100%;padding:15px;border:2px solid var(--ink);border-radius:12px;text-align:center;letter-spacing:9px;font-size:22px;background:white;margin:12px 0}.error{min-height:22px;color:#b45d75;font-weight:800}
+#page2{background:#c4cfdb}.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:26px auto;max-width:420px}.menu-btn{height:112px;font-size:34px;background:#f9f4ed;border-radius:18px}.menu-btn span{display:block;font-size:11px;margin-top:9px;letter-spacing:1px}.menu-btn.locked{background:#d8dadd;color:#8b929a}
+#page3{background:#d9dadd}.character-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin:24px 0}.character-card{background:#eeeff0;border:2px solid #aeb4bb;border-radius:16px;padding:12px;text-align:center}.character-card h3{font-size:15px;margin:10px 0 3px}.old-name{color:#9b8d87;text-decoration:line-through;text-decoration-thickness:2px;margin-right:5px}.new-name{color:#9b6c82}.avatar{height:126px;display:flex;align-items:center;justify-content:center}.avatar svg{width:118px;height:118px;overflow:visible;image-rendering:pixelated}
+.action-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+#page4,#page6,#page7,#page8{background:linear-gradient(135deg,#aebed0,#d9dadd 70%,#e9c1cd)}
+.progress{height:10px;background:#d8dadd;border:1px solid var(--ink);border-radius:99px;overflow:hidden;margin:12px 0 22px}.progress>div{height:100%;width:0;background:var(--pink);transition:width .2s}
+.memory-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:700px;margin:20px auto}.memory-card{aspect-ratio:1/1.12;padding:5px;border-radius:12px;background:#829bb8;display:flex;align-items:center;justify-content:center;color:white;font-size:28px;box-shadow:3px 3px 0 var(--ink)}.memory-card.revealed,.memory-card.matched{background:#f8f3ed;color:var(--ink)}.memory-card svg{width:90%;height:90%}.memory-card.matched{border-color:#8aaf9a;opacity:.72}
+#page5{background:#d9dadd}.love-mark{font-size:clamp(100px,24vw,190px);color:#d987a2;text-shadow:5px 5px 0 #a9b9c9;line-height:1;margin:24px 0}
+#page6 .game-wrap{max-width:620px;margin:auto}.catch-field{height:330px;position:relative;overflow:hidden;background:#edf0f2;border:3px solid var(--ink);border-radius:16px;margin:16px 0;touch-action:pan-y}.falling{position:absolute;top:-48px;width:48px;height:48px;display:flex;align-items:center;justify-content:center}.falling svg{width:46px;height:46px}.basket{position:absolute;bottom:10px;left:50%;width:90px;height:28px;background:#dba9b9;border:3px solid var(--ink);border-radius:5px 5px 18px 18px;transform:translateX(-50%)}.catch-controls{display:flex;justify-content:center;gap:18px}.catch-controls button{min-width:90px}
+#page7 .name-input{width:min(440px,100%);padding:15px;border:2px solid var(--ink);border-radius:12px;background:#fff;margin:16px 0;text-align:center;font-size:18px}.character-picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:650px;margin:18px auto}.pick-character{padding:8px 4px;box-shadow:2px 2px 0 var(--ink);border-radius:12px;background:#f4f1ec}.pick-character svg{width:100%;max-width:76px;height:68px;display:block;margin:auto}.pick-character small{display:block;font-size:11px;margin-top:4px}.pick-character.selected{background:#f1d5df;border-color:#bd718b;box-shadow:inset 0 0 0 2px #bd718b,2px 2px 0 var(--ink)}@media(max-width:420px){.character-picker{gap:5px}.pick-character{font-size:11px;padding:6px 2px}.pick-character small{font-size:9px}}
+.maze{display:grid;grid-template-columns:repeat(9,1fr);width:min(450px,100%);aspect-ratio:1;margin:20px auto;border:3px solid var(--ink);background:#fff;gap:2px;padding:2px}.cell{background:#f4f0e9;display:flex;align-items:center;justify-content:center;min-width:0}.cell.wall{background:#879bb2}.cell.goal{background:#e9c0cb}.cell.player{background:#f6e4b8}.cell svg{width:90%;height:90%}.maze-controls{display:grid;grid-template-columns:repeat(3,54px);gap:7px;justify-content:center}.maze-controls button{padding:9px;font-size:18px}.notice{background:#f8f1e9;border:2px dashed var(--pink);border-radius:14px;padding:18px;margin:18px auto;max-width:580px;font-weight:900}
+.footer-note{font-size:10px;letter-spacing:2px;color:#8b9199;margin-top:22px}
+@media(max-width:520px){.panel{padding:20px 14px}.memory-grid{gap:6px}.memory-card{font-size:20px}.character-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catch-field{height:300px}.menu-btn{height:96px}}
+</style>
+</head>
+<body>
+<section id="page1" class="screen active">
+ <div class="panel login-box">
+  <div class="eyebrow">a little world of five</div><div class="lock-symbol">◇</div>
+  <h1 class="pixel">fiveiw</h1><p class="muted">A tiny place made just for you.</p>
+  <form id="loginForm"><input id="password" class="password" type="password" inputmode="numeric" maxlength="5" placeholder="•••••" aria-label="Password"><button type="submit">ENTER</button></form>
+  <div id="loginError" class="error"></div><div class="footer-note">FIVE LITTLE CHARACTERS · ONE BIG ADVENTURE</div>
+ </div>
+</section>
+<section id="page2" class="screen">
+ <div class="panel center"><div class="eyebrow">welcome inside</div><h1 class="pixel">fiveiw</h1><p>Choose a little symbol to begin.</p>
+  <div class="menu-grid">
+   <button id="menu1" class="menu-btn" onclick="openIntro()">✿<span>01</span></button>
+   <button id="menu2" class="menu-btn locked" disabled onclick="openMemory()">▦<span>02</span></button>
+   <button id="menu3" class="menu-btn locked" disabled onclick="openCatch()">♡<span>03</span></button>
+   <button id="menu4" class="menu-btn locked" disabled onclick="openName()">⌁<span>04</span></button>
+  </div>
+  <button id="endButton" class="menu-btn locked" disabled onclick="showPage(9)" style="width:min(200px,100%);height:76px;font-size:25px">END</button>
+  <div class="footer-note">UNLOCK EACH LITTLE ADVENTURE IN ORDER</div>
+ </div>
+</section>
+<section id="page3" class="screen"><div class="panel">
+ <div class="eyebrow">chapter 01 · meet the five</div><h2>Five little characters</h2><p class="muted">Five different styles, one lovely little team.</p>
+ <div id="characterGrid" class="character-grid"></div>
+ <div class="action-row"><button onclick="goHome()">BACK TO HOME</button><button onclick="finishIntro()">CONTINUE →</button></div>
+ </div></section>
+<section id="page4" class="screen"><div class="panel center">
+ <div class="eyebrow">chapter 02 · memory match</div><h2>Find all five pairs</h2><p class="muted">Turn over two cards and match the characters.</p>
+ <div class="progress"><div id="memoryProgress"></div></div><div id="memoryStatus" class="muted">0 / 5 pairs</div><div id="memoryGrid" class="memory-grid"></div>
+ <div class="action-row"><button onclick="goHome()">BACK TO HOME</button><button id="memoryNext" disabled onclick="showPage(5)">NEXT PAGE →</button></div>
+ </div></section>
+<section id="page5" class="screen"><div class="panel center">
+ <div class="eyebrow">a little pause</div><div class="love-mark">♡</div><div class="action-row"><button onclick="goHome()">← BACK HOME</button></div>
+ </div></section>
+<section id="page6" class="screen"><div class="panel center">
+ <div class="eyebrow">chapter 03 · catch it</div><h2>Catch the falling friends!</h2><p class="muted">Move the basket and catch 10 characters.</p>
+ <div class="game-wrap"><div><b>CAUGHT: <span id="caughtCount">0</span> / 10</b></div><div class="catch-field" id="catchField"><div class="basket" id="basket"></div></div><div class="catch-controls"><button onclick="moveBasket(-1)">←</button><button onclick="moveBasket(1)">→</button></div></div>
+ <div class="action-row"><button onclick="goHome()">BACK TO HOME</button><button id="catchNext" disabled onclick="openName()">NEXT PAGE →</button><button id="catchStart" onclick="startCatch()">START</button></div>
+ </div></section>
+<section id="page7" class="screen"><div class="panel center">
+ <div class="eyebrow">chapter 04 · your character</div><h2>Give your character a name</h2><p class="muted">What should we call your little adventurer?</p>
+ <p><b>Choose which character represents you in the maze.</b></p><div id="characterPicker" class="character-picker"></div><div class="avatar" id="playerPreview"></div><input id="playerName" class="name-input" maxlength="18" placeholder="Type your character name here"><div class="action-row"><button onclick="goHome()">BACK TO HOME</button><button id="mazeStart" disabled onclick="startMaze()">NEXT →</button></div>
+ </div></section>
+<section id="page8" class="screen"><div class="panel center">
+ <div class="eyebrow">final chapter · grid maze</div><h2 id="mazeTitle">Find the way out</h2><p class="muted">Guide your character to the pink exit.</p>
+ <div id="mazeBoard" class="maze"></div><div class="maze-controls"><span></span><button onclick="moveMaze(0,-1)">↑</button><span></span><button onclick="moveMaze(-1,0)">←</button><button onclick="moveMaze(0,1)">↓</button><button onclick="moveMaze(1,0)">→</button></div>
+ <div id="winNotice" class="notice" hidden>Congratulations, you did it! May success always follow you wherever you go.</div>
+ <div class="action-row"><button onclick="goHome()">BACK HOME</button></div>
+ </div></section>
+<section id="page9" class="screen"><div class="panel center">
+ <div class="eyebrow">a little something for you</div>
+ <h2>One last little gift</h2>
+ <div style="background:#f0e7e2;border:2px solid #b99b8a;border-radius:18px;padding:22px;margin:22px auto;max-width:560px">
+  <div style="font-size:38px;color:#d987a2;margin-bottom:10px">♫</div>
+  <div class="pixel tiny" style="line-height:2.2">MASA INI, NANTI, DAN MASA INDAH LAINNYA</div>
+  <p class="muted">A little gift for you. Please cherish it; perhaps this song is just right for us.</p>
+  <a href="https://open.spotify.com/track/3TTZfjYqhTowNALncAmY5v" target="_blank" rel="noopener noreferrer" style="text-decoration:none">
+   <button type="button">LISTEN ON SPOTIFY ↗</button>
+  </a>
+ </div>
+ <div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:24px 0">
+  <a href="https://www.instagram.com/lrns.__/" target="_blank" rel="noopener noreferrer" style="color:var(--ink);font-weight:900;text-decoration:none">INSTAGRAM · @lrns.__</a>
+  <a href="https://www.tiktok.com/@nrulsuhdhh" target="_blank" rel="noopener noreferrer" style="color:var(--ink);font-weight:900;text-decoration:none">TIKTOK · @nrulsuhdhh</a>
+ </div>
+ <div class="footer-note">BY SUHADAH</div>
+ <div class="action-row"><button onclick="goHome()">HOMEPAGE</button></div>
+ </div></section>
+<script>
+const people=[
+ {old:'Husna',name:'Una',hair:'#e9c46a',style:'polka',hat:'polka',skin:'#f2c6a7',hairType:'short'},
+ {old:'Irdina',name:'Yina',hair:'#704b38',style:'stripe',hat:'dino',skin:'#e8b995',hairType:'short'},
+ {old:'Nurien',name:'Muci',hair:'#b98a65',style:'star',hat:'scarf',skin:'#efc5a5',hairType:'curl'},
+ {old:'Dhuha',name:'Aya',hair:'#eee9e4',style:'check',hat:'check',skin:'#f0c8ab',hairType:'long'},
+ {old:'Suhadah',name:'Baby',hair:'#211c20',style:'plain',hat:'yellow',skin:'#b77b58',hairType:'long'}
+];
+function avatarSVG(i){const p=people[i];let hair=p.hairType==='long'?`<path d="M25 43 Q25 8 60 10 Q95 8 95 43 L94 104 Q82 112 80 74 L40 74 Q38 108 26 104Z" fill="${p.hair}"/>`:p.hairType==='curl'?`<path d="M25 48 Q18 12 39 20 Q43 5 57 17 Q72 4 80 20 Q103 16 95 49 L91 76 L29 76Z" fill="${p.hair}"/>`:`<path d="M25 48 Q23 12 60 13 Q98 12 95 49 L91 73 L29 73Z" fill="${p.hair}"/>`;
+let clothes=p.style==='stripe'?'<path d="M22 91 H98 V122 H22Z" fill="#f5f4e9"/><path d="M22 96 H98 M22 108 H98 M22 120 H98" stroke="#83a889" stroke-width="7"/>':p.style==='polka'?'<path d="M22 91 H98 V122 H22Z" fill="#fff"/><g fill="#e89db4"><circle cx="35" cy="101" r="4"/><circle cx="58" cy="114" r="4"/><circle cx="81" cy="100" r="4"/></g>':p.style==='check'?'<path d="M22 91 H98 V122 H22Z" fill="#e9f1f7"/><path d="M22 101 H98 M22 113 H98 M42 91 V122 M65 91 V122 M86 91 V122" stroke="#91b4d4" stroke-width="5"/>':p.style==='star'?'<path d="M22 91 H98 V122 H22Z" fill="#f4eee6"/><g fill="#a77e5f"><path d="M38 96 l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1Z"/><path d="M75 106 l3 6 6 1-5 4 1 5-5-3-5 3 1-5-5-4 6-1Z"/></g>':'<path d="M22 91 H98 V122 H22Z" fill="#fff"/>';
+let headwear=p.hat==='dino'?'<path d="M30 35 L35 20 L45 31 L53 14 L63 29 L76 16 L82 36Z" fill="#8eae8d" stroke="#536d5d" stroke-width="3"/>':p.hat==='yellow'?'<path d="M25 39 Q60 1 95 39 L89 47 Q60 28 31 47Z" fill="#f2d88a"/>':p.hat==='scarf'?'<path d="M23 40 Q60 5 97 40 L91 51 Q60 34 29 51Z" fill="#d9bd9d" stroke="#9c8066" stroke-width="2"/>':p.hat==='check'?'<path d="M23 40 Q60 5 97 40 L91 49 Q60 32 29 49Z" fill="#dce8f2" stroke="#90abc4" stroke-width="2"/>':'<path d="M23 40 Q60 5 97 40 L91 49 Q60 32 29 49Z" fill="#fff" stroke="#e7a4b6" stroke-width="2"/><g fill="#e7a4b6"><circle cx="42" cy="33" r="3"/><circle cx="61" cy="25" r="3"/><circle cx="78" cy="34" r="3"/></g>';
+return `<svg viewBox="0 0 120 130" role="img" aria-label="${p.name} character">${hair}<path d="M32 48 Q32 27 60 27 Q88 27 88 48 L84 79 Q60 96 36 79Z" fill="${p.skin}" stroke="#39485a" stroke-width="2"/><ellipse cx="48" cy="59" rx="3" ry="5" fill="#39485a"/><ellipse cx="72" cy="59" rx="3" ry="5" fill="#39485a"/><path d="M53 72 Q60 77 67 72" fill="none" stroke="#a66e68" stroke-width="2" stroke-linecap="round"/>${headwear}${clothes}<path d="M22 91 Q60 81 98 91" fill="none" stroke="#39485a" stroke-width="2"/><circle cx="38" cy="78" r="4" fill="#e9a5a9" opacity=".65"/><circle cx="82" cy="78" r="4" fill="#e9a5a9" opacity=".65"/></svg>`}
+function renderPeople(){document.getElementById('characterGrid').innerHTML=people.map((p,i)=>`<article class="character-card"><div class="avatar">${avatarSVG(i)}</div><h3><span class="old-name">${p.old}</span><span class="new-name">${p.name}</span></h3></article>`).join('');renderCharacterPicker()}
+function showPage(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('page'+n).classList.add('active');window.scrollTo(0,0)}
+function goHome(){showPage(2)}
+document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();if(document.getElementById('password').value==='54321'){document.getElementById('loginError').textContent='';showPage(2)}else document.getElementById('loginError').textContent='That password is not quite right. Try again.'});
+function unlock(n){let b=document.getElementById('menu'+n);b.disabled=false;b.classList.remove('locked')}
+function openIntro(){showPage(3)}function finishIntro(){unlock(2);showPage(2)}function openMemory(){showPage(4);if(!memoryBuilt)buildMemory()}
+function openCatch(){showPage(6)}function openName(){showPage(7)}
+let selectedCharacter=null;
+function renderCharacterPicker(){document.getElementById('characterPicker').innerHTML=people.map((p,i)=>`<button type="button" class="pick-character" data-character="${i}" onclick="chooseCharacter(${i})">${avatarSVG(i)}<small>${p.name}</small></button>`).join('')}
+function chooseCharacter(i){selectedCharacter=i;document.querySelectorAll('.pick-character').forEach((b,index)=>b.classList.toggle('selected',index===i));document.getElementById('playerPreview').innerHTML=avatarSVG(i);updateMazeButton()}
+function updateMazeButton(){document.getElementById('mazeStart').disabled=!(document.getElementById('playerName').value.trim()&&selectedCharacter!==null)}
+let memoryBuilt=false,first=null,lockBoard=false,matches=0;
+function buildMemory(){memoryBuilt=true;let deck=[0,0,1,1,2,2,3,3,4,4].sort(()=>Math.random()-.5);let grid=document.getElementById('memoryGrid');grid.innerHTML='';deck.forEach((id,index)=>{let b=document.createElement('button');b.className='memory-card';b.dataset.char=id;b.dataset.index=index;b.textContent='✧';b.addEventListener('click',()=>flipCard(b));grid.appendChild(b)})}
+function flipCard(b){if(lockBoard||b.classList.contains('revealed')||b.classList.contains('matched'))return;let id=+b.dataset.char;b.classList.add('revealed');b.innerHTML=avatarSVG(id);if(!first){first=b;return}lockBoard=true;if(first.dataset.char===b.dataset.char){first.classList.add('matched');b.classList.add('matched');first=null;matches++;document.getElementById('memoryStatus').textContent=matches+' / 5 pairs';document.getElementById('memoryProgress').style.width=(matches*20)+'%';lockBoard=false;if(matches===5){document.getElementById('memoryNext').disabled=false;unlock(3)}}else{let prev=first;first=null;setTimeout(()=>{[prev,b].forEach(x=>{x.classList.remove('revealed');x.textContent='✧'});lockBoard=false},750)}}
+let catchTimer=null,catchScore=0,basketX=50,fallers=[],spawnTimer=null;
+function moveBasket(dir){basketX=Math.max(8,Math.min(92,basketX+dir*9));document.getElementById('basket').style.left=basketX+'%'}
+function startCatch(){if(catchTimer)return;catchScore=0;document.getElementById('caughtCount').textContent='0';document.getElementById('catchStart').disabled=true;const field=document.getElementById('catchField');let tick=0;spawnTimer=setInterval(()=>{if(Math.random()<.75){let el=document.createElement('div'),id=Math.floor(Math.random()*5);el.className='falling';el.innerHTML=avatarSVG(id);el.dataset.x=8+Math.random()*84;el.style.left=el.dataset.x+'%';field.appendChild(el);fallers.push({el,y:-48,x:+el.dataset.x})}},700);catchTimer=setInterval(()=>{tick++;fallers=fallers.filter(f=>{f.y+=3.5;f.el.style.top=f.y+'px';if(f.y>260&&f.y<310&&Math.abs(f.x-basketX)<13){f.el.remove();catchScore++;document.getElementById('caughtCount').textContent=catchScore;if(catchScore>=10){stopCatch();document.getElementById('catchNext').disabled=false;unlock(4)}return false}if(f.y>340){f.el.remove();return false}return true})},35)}
+function stopCatch(){clearInterval(catchTimer);clearInterval(spawnTimer);catchTimer=null;spawnTimer=null;fallers.forEach(f=>f.el.remove());fallers=[];document.getElementById('catchStart').disabled=false}
+document.getElementById('catchField').addEventListener('pointermove',e=>{if(!catchTimer)return;let r=e.currentTarget.getBoundingClientRect();basketX=Math.max(8,Math.min(92,(e.clientX-r.left)/r.width*100));document.getElementById('basket').style.left=basketX+'%'});
+document.getElementById('playerName').addEventListener('input',updateMazeButton);
+const mazeMap=['#########','#S..#...#','#.#.#.#.#','#.#...#.#','#.###.#.#','#...#...#','###.###.#','#......E#','#########'];let px=1,py=1,mazeWon=false;
+function startMaze(){document.getElementById('mazeTitle').textContent=(document.getElementById('playerName').value.trim()||'Your character')+'’s maze';px=1;py=1;mazeWon=false;document.getElementById('winNotice').hidden=true;drawMaze();showPage(8)}
+function drawMaze(){let board=document.getElementById('mazeBoard');board.innerHTML='';mazeMap.forEach((row,y)=>[...row].forEach((v,x)=>{let c=document.createElement('div');c.className='cell'+(v==='#'?' wall':'')+(v==='E'?' goal':'');if(x===px&&y===py){c.className+=' player';c.innerHTML=avatarSVG(selectedCharacter===null?0:selectedCharacter)}else if(v==='E')c.textContent='♡';board.appendChild(c)}))}
+function moveMaze(dx,dy){if(mazeWon)return;let nx=px+dx,ny=py+dy;if(!mazeMap[ny]||mazeMap[ny][nx]==='#')return;px=nx;py=ny;drawMaze();if(mazeMap[py][px]==='E'){mazeWon=true;document.getElementById('winNotice').hidden=false;let end=document.getElementById('endButton');end.disabled=false;end.classList.remove('locked')}}
+document.addEventListener('keydown',e=>{if(!document.getElementById('page8').classList.contains('active'))return;let d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(d){e.preventDefault();moveMaze(...d)}});
+renderPeople();
+</script>
+</body></html>
